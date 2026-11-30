@@ -184,6 +184,8 @@ As imagens locais também foram reconstruídas e os containers do projeto `gesta
 
 Em **26/11/2026**, a regra de telefone único foi implementada no cadastro e na edição, preservando a unicidade de CPF e permitindo manter os próprios dados. A migração 008 protege também gravações concorrentes no banco e interrompe com segurança se existirem telefones duplicados anteriores. Validação local: **389 testes backend**, **207 testes Angular**, **18 cenários E2E**, build Angular e smoke das imagens Docker aprovados; cobertura de **98,78% de linhas e 98,35% de branches**. O Docker local foi atualizado com dados preservados. Consulte o [registro de publicação](docs/docker-telefone-unico-2026-11-26.md).
 
+Em **30/11/2026**, o lockfile do frontend recebeu atualizações compatíveis, mantendo Angular Core 20.3.35 e TypeScript 5.9.3, com CLI/build 20.3.43. A auditoria npm local passou de 34 pacotes afetados (11 altos/23 moderados) para 21 moderados, sem altos/críticos e sem alertas nas dependências de produção. Foram aprovados 207 testes Angular, build, 18 cenários E2E e smoke Docker isolado. Os 21 moderados restantes e a migração Angular 21/22 ficam para uma etapa separada. Consulte o [registro da entrega](docs/docker-dependencias-2026-11-30.md).
+
 ## Projetos de origem e documentação
 
 | Repositório | Papel |
@@ -192,7 +194,7 @@ Em **26/11/2026**, a regra de telefone único foi implementada no cadastro e na 
 | [backend](https://github.com/GestaoDeAcaoFinal/backend) | Desenvolvimento da API Spring Boot |
 | [frontend](https://github.com/GestaoDeAcaoFinal/frontend) | Desenvolvimento da interface Angular |
 
-As pastas `backend/` e `frontend/` são **cópias versionadas, não submódulos**. Esta consolidação usa backend `f6e1512` e frontend `c7b72ea`, com SHAs completos em [.ci/upstream-revisions.json](.ci/upstream-revisions.json). Novos commits nos repositórios separados precisam ser sincronizados explicitamente com este conjunto.
+As pastas `backend/` e `frontend/` são **cópias versionadas, não submódulos**. Esta consolidação usa backend `f6e1512` e frontend `cc65987`, com SHAs completos em [.ci/upstream-revisions.json](.ci/upstream-revisions.json). Novos commits nos repositórios separados precisam ser sincronizados explicitamente com este conjunto.
 
 Referências detalhadas:
 
