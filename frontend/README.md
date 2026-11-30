@@ -130,3 +130,5 @@ ng test
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
 
 O backend também rejeita telefone já cadastrado em outra conta (HTTP 409), inclusive na edição; a interface preserva o formulário e apresenta a mensagem retornada. Os testes E2E cobrem o conflito de CPF e telefone em desktop e mobile e a manutenção do próprio número.
+
+Os horários exibidos e os filtros de histórico seguem Brasília (UTC−3): datas sem offset da API representam Brasília; instantes com offset são convertidos. O formulário de corretoras orienta informar o CNPJ do intermediário ativo na CVM, e não da empresa emissora da ação.

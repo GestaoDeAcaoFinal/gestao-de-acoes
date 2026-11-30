@@ -1,4 +1,5 @@
-import { CurrencyPipe, DatePipe } from '@angular/common';
+import { BrasiliaDatePipe } from '../../core/date/brasilia-date.pipe';
+import { CurrencyPipe } from '@angular/common';
 import { afterNextRender, Component, DestroyRef, ElementRef, inject, Injector, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -22,7 +23,7 @@ interface RevisaoOperacao {
   readonly total: number;
 }
 
-@Component({ selector: 'app-operacao-form', imports: [CurrencyPipe, DatePipe, ReactiveFormsModule, RouterLink, LucideAngularModule], templateUrl: './operacao-form.component.html', styleUrl: './operacao-form.component.css' })
+@Component({ selector: 'app-operacao-form', imports: [BrasiliaDatePipe, CurrencyPipe, ReactiveFormsModule, RouterLink, LucideAngularModule], templateUrl: './operacao-form.component.html', styleUrl: './operacao-form.component.css' })
 export class OperacaoFormComponent implements OnInit {
   readonly icons = { ArrowRight, ArrowLeft };
   private readonly formBuilder = inject(FormBuilder);

@@ -8,7 +8,7 @@
   <header class="form-heading">
     <p class="eyebrow">Cadastro</p>
     <h1 class="page-heading">Cadastrar corretora</h1>
-    <p class="form-intro">Informe CNPJ e CEP para validação e enriquecimento dos dados pelo backend.</p>
+    <p class="form-intro">Informe o CNPJ e o CEP da instituição onde você negocia. Não use o CNPJ da empresa que emite a ação.</p>
   </header>
 
   <section class="form-panel surface-card" aria-label="Dados da corretora">
@@ -25,7 +25,7 @@
             autocomplete="off"
             aria-describedby="cnpj-help cnpj-error"
           >
-          <p id="cnpj-help" class="field-help">Use 14 dígitos, com ou sem pontuação.</p>
+          <p id="cnpj-help" class="field-help">Use 14 dígitos, com ou sem pontuação. A instituição deve constar como intermediário ativo na CVM.</p>
           <div id="cnpj-error" class="field-error" aria-live="polite">
             @if (form.controls.cnpj.touched && form.controls.cnpj.hasError('required')) {
               <p>CNPJ é obrigatório.</p>

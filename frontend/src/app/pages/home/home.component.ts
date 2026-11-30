@@ -1,4 +1,5 @@
-import { CurrencyPipe, DatePipe, DecimalPipe } from '@angular/common';
+import { BrasiliaDatePipe } from '../../core/date/brasilia-date.pipe';
+import { CurrencyPipe, DecimalPipe } from '@angular/common';
 import { Component, inject, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AtualizarCotacoesComponent } from '../acao-list/atualizar-cotacoes.component';
@@ -16,7 +17,7 @@ import { OperacaoService } from '../../services/operacao.service';
 
 @Component({
   selector: 'app-home',
-  imports: [CurrencyPipe, DatePipe, DecimalPipe, RouterLink, AtualizarCotacoesComponent],
+  imports: [BrasiliaDatePipe, CurrencyPipe, DecimalPipe, RouterLink, AtualizarCotacoesComponent],
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.css', './home-dashboard.css', './home-allocation.css']
 })

@@ -200,7 +200,7 @@
       <p><strong>Ticker:</strong> {{ op.acao.ticker }}</p>
       <p><strong>Quantidade:</strong> {{ op.quantidade }}</p>
       <p><strong>Total:</strong> {{ op.valorTotal | currency:(op.acao.moeda || 'BRL') }}</p>
-      <p><strong>Data:</strong> {{ op.dataOperacao | date:"dd/MM/yyyy 'às' HH:mm" }}</p>
+      <p><strong>Data:</strong> {{ op.dataOperacao | brasiliaDate:"dd/MM/yyyy 'às' HH:mm" }}</p>
       <div class="form-actions mt-4"><button type="button" class="btn-finance-primary" (click)="novaOperacao()">Nova operação</button><a routerLink="/operacoes" class="btn-finance-secondary">Ver histórico</a></div>
     </section>
   }

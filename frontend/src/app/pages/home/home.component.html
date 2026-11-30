@@ -155,7 +155,7 @@
                   </span>
                   <div class="recent-operation__asset">
                     <strong>{{ operacao.acao.ticker }}</strong>
-                    <span>{{ operacao.dataOperacao | date:'dd/MM/yyyy' }}</span>
+                    <span>{{ operacao.dataOperacao | brasiliaDate:'dd/MM/yyyy' }}</span>
                   </div>
                   <div class="recent-operation__value numeric">
                     <strong>{{ operacao.valorTotal | currency:(operacao.acao.moeda || 'BRL') }}</strong>

@@ -144,8 +144,8 @@
             @for (operacao of operacoesFiltradas; track operacao.id) {
               <tr>
                 <td class="numeric history-extra">{{ operacao.id }}</td>
-                <td class="history-extra"><span class="cell-secondary">{{ operacao.dataOperacao ? (operacao.dataOperacao | date:'short') : 'Não informado' }}</span></td>
-                <td><strong class="ticker-badge">{{ operacao.acao.ticker }}</strong><span class="history-mobile-date cell-secondary">{{ operacao.dataOperacao ? (operacao.dataOperacao | date:'dd/MM/yy') : 'Data não informada' }}</span></td>
+                <td class="history-extra"><span class="cell-secondary">{{ operacao.dataOperacao ? (operacao.dataOperacao | brasiliaDate:'short') : 'Não informado' }}</span></td>
+                <td><strong class="ticker-badge">{{ operacao.acao.ticker }}</strong><span class="history-mobile-date cell-secondary">{{ operacao.dataOperacao ? (operacao.dataOperacao | brasiliaDate:'dd/MM/yy') : 'Data não informada' }}</span></td>
                 <td>
                   <span
                     class="trade-badge"
@@ -168,7 +168,7 @@
               </tr>
               <tr class="history-detail-row" [id]="'operacao-detalhes-' + operacao.id" [hidden]="!detalhesAbertos.has(operacao.id)"><td colspan="10"><dl class="history-details">
                 <div><dt>Operação / ativo</dt><dd>#{{ operacao.id }} · {{ operacao.acao.ticker }} · {{ operacao.tipoOperacao }}</dd></div>
-                <div><dt>Data e hora</dt><dd>{{ operacao.dataOperacao ? (operacao.dataOperacao | date:'short') : 'Não informado' }}</dd></div>
+                <div><dt>Data e hora</dt><dd>{{ operacao.dataOperacao ? (operacao.dataOperacao | brasiliaDate:'short') : 'Não informado' }}</dd></div>
                 <div><dt>Quantidade</dt><dd>{{ operacao.quantidade }}</dd></div>
                 <div><dt>Preço unitário</dt><dd>{{ operacao.precoUnitario | currency:(operacao.acao.moeda || 'BRL'):'symbol':'1.2-20' }}</dd></div>
                 <div><dt>Valor total</dt><dd>{{ operacao.valorTotal | currency:(operacao.acao.moeda || 'BRL') }}</dd></div>

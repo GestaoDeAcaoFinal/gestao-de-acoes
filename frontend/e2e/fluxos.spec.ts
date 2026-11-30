@@ -478,3 +478,29 @@ test('429 externo retorna orientação de limite sem encerrar sessão e impede n
   expect(depois['/quote']).toBe(antes['/quote']);
   expect((await request.get(`${API}/acoes`, { headers: headers(adminToken) })).status()).toBe(200);
 });
+
+
+test('horários e filtro de histórico usam Brasília em navegador UTC', async ({ browser, request }) => {
+  const context = await browser.newContext({ timezoneId: 'UTC' });
+  const page = await context.newPage();
+  try {
+    await login(page, account.username);
+    const asset = (await (await request.get(`${API}/acoes`, { headers: headers(adminToken) })).json())[0];
+    await page.route('**/api/operacoes', async route => {
+      if (route.request().method() !== 'GET') return route.continue();
+      await route.fulfill({ json: [
+        { id: 9001, quantidade: 1, precoUnitario: 35, valorTotal: 35, precoMedio: 35, lucroPrejuizo: null, tipoOperacao: 'COMPRA', acao: asset, dataOperacao: '2026-11-30T01:15:00Z' },
+        { id: 9002, quantidade: 1, precoUnitario: 35, valorTotal: 35, precoMedio: 35, lucroPrejuizo: null, tipoOperacao: 'COMPRA', acao: asset, dataOperacao: '2026-11-30T09:15:00' }
+      ] });
+    });
+    await page.goto('/operacoes');
+    const linha = page.getByRole('row').filter({ hasText: '9001' }).first();
+    await expect(linha).toContainText('29/11/2026');
+    await expect(linha).toContainText('22:15');
+    await expect(page.getByRole('row').filter({ hasText: '9002' }).first()).toContainText('09:15');
+    await page.locator('#history-start').fill('2026-11-29');
+    await page.locator('#history-end').fill('2026-11-29');
+    await expect(page.locator('.record-count')).toContainText('1 de 2');
+    await expect(linha).toBeVisible();
+  } finally { await context.close(); }
+});

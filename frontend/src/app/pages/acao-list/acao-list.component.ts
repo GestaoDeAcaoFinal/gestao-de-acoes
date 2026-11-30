@@ -1,4 +1,5 @@
-import { CurrencyPipe, DatePipe } from '@angular/common';
+import { BrasiliaDatePipe } from '../../core/date/brasilia-date.pipe';
+import { CurrencyPipe } from '@angular/common';
 import { Component, inject, OnInit } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -13,7 +14,7 @@ import { AtualizarCotacoesComponent } from './atualizar-cotacoes.component';
 import { LucideAngularModule, Search, ChevronDown, RefreshCw, Plus } from 'lucide-angular';
 
 type SearchCriterion = 'id' | 'ticker';
-@Component({ selector: 'app-acao-list', imports: [CurrencyPipe, DatePipe, ReactiveFormsModule, RouterLink, AtualizarCotacoesComponent, LucideAngularModule], templateUrl: './acao-list.component.html', styleUrl: './acao-list.component.css' })
+@Component({ selector: 'app-acao-list', imports: [BrasiliaDatePipe, CurrencyPipe, ReactiveFormsModule, RouterLink, AtualizarCotacoesComponent, LucideAngularModule], templateUrl: './acao-list.component.html', styleUrl: './acao-list.component.css' })
 export class AcaoListComponent implements OnInit {
   readonly icons = { Search, ChevronDown, RefreshCw, Plus };
   readonly auth = inject(AuthService);

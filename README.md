@@ -186,6 +186,8 @@ Em **26/11/2026**, a regra de telefone único foi implementada no cadastro e na 
 
 Em **30/11/2026**, o lockfile do frontend recebeu atualizações compatíveis, mantendo Angular Core 20.3.35 e TypeScript 5.9.3, com CLI/build 20.3.43. A auditoria npm local passou de 34 pacotes afetados (11 altos/23 moderados) para 21 moderados, sem altos/críticos e sem alertas nas dependências de produção. Foram aprovados 207 testes Angular, build, 18 cenários E2E e smoke Docker isolado. Os 21 moderados restantes e a migração Angular 21/22 ficam para uma etapa separada. Consulte o [registro da entrega](docs/docker-dependencias-2026-11-30.md).
 
+O ajuste local de **30/11/2026** passa a gerar datas de negócio em `America/Sao_Paulo` e a exibi-las no frontend em Brasília, com a mesma regra nos filtros de histórico. O contrato e os dados antigos foram preservados; horários históricos sem fuso não foram deslocados em massa. O formulário de corretoras também esclarece a exigência de intermediário ativo na CVM. Consulte [horários e requisitos de corretoras](backend/docs/horarios-e-corretoras.md).
+
 ## Projetos de origem e documentação
 
 | Repositório | Papel |
@@ -194,7 +196,7 @@ Em **30/11/2026**, o lockfile do frontend recebeu atualizações compatíveis, m
 | [backend](https://github.com/GestaoDeAcaoFinal/backend) | Desenvolvimento da API Spring Boot |
 | [frontend](https://github.com/GestaoDeAcaoFinal/frontend) | Desenvolvimento da interface Angular |
 
-As pastas `backend/` e `frontend/` são **cópias versionadas, não submódulos**. Esta consolidação usa backend `f6e1512` e frontend `cc65987`, com SHAs completos em [.ci/upstream-revisions.json](.ci/upstream-revisions.json). Novos commits nos repositórios separados precisam ser sincronizados explicitamente com este conjunto.
+As pastas `backend/` e `frontend/` são **cópias versionadas, não submódulos**. Esta consolidação usa backend `61f7655` e frontend `20dd2c9`, com SHAs completos em [.ci/upstream-revisions.json](.ci/upstream-revisions.json). Novos commits nos repositórios separados precisam ser sincronizados explicitamente com este conjunto.
 
 Referências detalhadas:
 

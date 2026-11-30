@@ -1,4 +1,5 @@
-import { CurrencyPipe, DatePipe, formatDate } from '@angular/common';
+import { BrasiliaDatePipe, formatarDataBrasilia } from '../../core/date/brasilia-date.pipe';
+import { CurrencyPipe } from '@angular/common';
 import { Component, inject, OnInit } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -20,7 +21,7 @@ type OperationFilter = 'todas' | 'compras' | 'vendas' | 'historico';
 
 @Component({
   selector: 'app-operacao-list',
-  imports: [CurrencyPipe, DatePipe, ReactiveFormsModule, RouterLink],
+  imports: [BrasiliaDatePipe, CurrencyPipe, ReactiveFormsModule, RouterLink],
   templateUrl: './operacao-list.component.html',
   styleUrl: './operacao-list.component.css'
 })
@@ -52,7 +53,7 @@ export class OperacaoListComponent implements OnInit {
       const corresponde = !pesquisa || `${op.id} ${op.acao.ticker} ${op.acao.nomeEmpresa ?? ''}`.toLocaleLowerCase('pt-BR').includes(pesquisa);
       if (!corresponde || (!inicio && !fim)) return corresponde;
       if (!op.dataOperacao || Number.isNaN(new Date(op.dataOperacao).getTime())) return false;
-      const dia = formatDate(op.dataOperacao, 'yyyy-MM-dd', 'pt-BR');
+      const dia = formatarDataBrasilia(op.dataOperacao, 'yyyy-MM-dd');
       return (!inicio || dia >= inicio) && (!fim || dia <= fim);
     });
   }

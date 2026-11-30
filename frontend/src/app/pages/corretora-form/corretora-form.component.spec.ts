@@ -110,6 +110,12 @@ describe('CorretoraFormComponent', () => {
     expect(contrastRatio(foreground, background)).toBeGreaterThanOrEqual(4.5);
   });
 
+  it('explica a exigência de intermediário ativo sem confundir corretora e emissor', () => {
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.form-intro').textContent).toContain('Não use o CNPJ da empresa que emite a ação');
+    expect(fixture.nativeElement.querySelector('#cnpj-help').textContent).toContain('intermediário ativo na CVM');
+  });
+
   it('não envia CNPJ e CEP inválidos', () => {
     component.form.setValue({ cnpj: '123', cep: '12A' });
 
