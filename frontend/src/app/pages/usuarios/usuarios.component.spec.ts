@@ -4,6 +4,26 @@ import { UsuarioService } from '../../services/usuario.service';
 import { UsuariosComponent } from './usuarios.component';
 
 describe('UsuariosComponent', () => {
+
+  it('mostra o CPF existente apenas para leitura e mantém seu envio na edição', () => {
+    component.editar(user); fixture.detectChanges();
+    const input: HTMLInputElement = fixture.nativeElement.querySelector('#usuario-cpf');
+    expect(input.value).toBe(user.cpf);
+    expect(input.readOnly).toBeTrue();
+    expect(input.disabled).toBeFalse();
+    expect(fixture.nativeElement.querySelector('#usuario-cpf-help').textContent).toContain('não pode ser alterado');
+    component.salvar();
+    expect(service.atualizar).toHaveBeenCalledWith(1, jasmine.objectContaining({ cpf: user.cpf }));
+  });
+  it('permite CPF em novo cadastro e no preenchimento inicial de conta legada', () => {
+    component.editar(user); fixture.detectChanges();
+    component.novo(false); fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('#usuario-cpf').readOnly).toBeFalse();
+    component.editar({ ...user, cpf: null }); fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('#usuario-cpf').readOnly).toBeFalse();
+    expect(fixture.nativeElement.querySelector('#usuario-cpf-help').textContent).toContain('uma única vez');
+  });
+
   const user = { id: 1, username: 'operador', papel: 'USER' as const, ativo: true, cpf: '52998224725', telefone: '11999999999' };
   let service: jasmine.SpyObj<UsuarioService>;
   let component: UsuariosComponent;

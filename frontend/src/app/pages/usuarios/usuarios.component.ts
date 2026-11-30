@@ -16,6 +16,7 @@ export class UsuariosComponent implements OnInit {
   private readonly host: ElementRef<HTMLElement> = inject(ElementRef);
   usuarios: UsuarioResponse[] = [];
   editingId: number | null = null;
+  cpfSomenteLeitura = false;
   loading = false;
   saving = false;
   message = '';
@@ -42,6 +43,7 @@ export class UsuariosComponent implements OnInit {
   novo(focar = true) {
     this.senhaUsuario = null;
     this.editingId = null;
+    this.cpfSomenteLeitura = false;
     this.form.reset({ username: '', cpf: '', telefone: '', password: '', papel: 'USER', ativo: true });
     this.form.controls.password.setValidators([Validators.required, Validators.minLength(8), Validators.maxLength(72)]);
     this.form.controls.password.updateValueAndValidity();
@@ -50,6 +52,7 @@ export class UsuariosComponent implements OnInit {
   editar(user: UsuarioResponse) {
     this.senhaUsuario = null;
     this.editingId = user.id;
+    this.cpfSomenteLeitura = user.cpf != null;
     this.form.reset({ username: user.username, cpf: user.cpf ?? '', telefone: user.telefone ?? '', password: '', papel: user.papel, ativo: user.ativo });
     this.form.controls.password.clearValidators();
     this.form.controls.password.updateValueAndValidity();

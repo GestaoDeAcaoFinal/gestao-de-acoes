@@ -125,6 +125,18 @@ for (const largura of [1280, 390]) {
     await expect(linha).toBeVisible();
     await linha.getByRole('button', { name: 'Editar', exact: true }).click();
     await expect(page.getByLabel('CPF', { exact: true })).toHaveValue(cpf);
+    await expect(page.getByLabel('CPF', { exact: true })).not.toBeEditable();
+    const alvo = (await (await request.get(`${API}/api/usuarios`, { headers: headers(adminToken) })).json()).find((u: Account) => u.username === username);
+    let outroCpf = cpfDeTeste();
+    while (outroCpf === cpf) outroCpf = cpfDeTeste();
+    const tentativa = await request.put(`${API}/api/usuarios/${alvo.id}`, {
+      headers: headers(adminToken), data: { username, cpf: outroCpf, telefone, papel: 'USER', ativo: true }
+    });
+    expect(tentativa.status()).toBe(409);
+    expect((await tentativa.json()).detail).toBe('O CPF não pode ser alterado após o cadastro');
+    const preservado = await request.get(`${API}/api/usuarios/${alvo.id}`, { headers: headers(adminToken) });
+    expect((await preservado.json()).cpf).toBe(cpf);
+
     await expect(page.getByLabel('Telefone com DDD', { exact: true })).toHaveValue(telefone);
     await page.getByLabel('Telefone com DDD', { exact: true }).fill(telefoneComMascara(novoTelefone));
     const edicao = page.waitForResponse(response => response.request().method() === 'PUT'

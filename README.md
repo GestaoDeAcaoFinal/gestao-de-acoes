@@ -188,6 +188,8 @@ Em **30/11/2026**, o lockfile do frontend recebeu atualizações compatíveis, m
 
 O ajuste local de **30/11/2026** passa a gerar datas de negócio em `America/Sao_Paulo` e a exibi-las no frontend em Brasília, com a mesma regra nos filtros de histórico. O contrato e os dados antigos foram preservados; horários históricos sem fuso não foram deslocados em massa. O formulário de corretoras também esclarece a exigência de intermediário ativo na CVM. Consulte [horários e requisitos de corretoras](backend/docs/horarios-e-corretoras.md).
 
+O CPF já definido passou a ser imutável: fica somente para leitura na edição e a API rejeita tentativas de troca antes de salvar qualquer outro campo. Contas antigas sem CPF podem completá-lo uma única vez. CPF e telefone únicos, permissões e isolamento permanecem preservados. Consulte [cadastro de perfil](backend/docs/cadastro-perfil.md).
+
 ## Projetos de origem e documentação
 
 | Repositório | Papel |
@@ -196,7 +198,7 @@ O ajuste local de **30/11/2026** passa a gerar datas de negócio em `America/Sao
 | [backend](https://github.com/GestaoDeAcaoFinal/backend) | Desenvolvimento da API Spring Boot |
 | [frontend](https://github.com/GestaoDeAcaoFinal/frontend) | Desenvolvimento da interface Angular |
 
-As pastas `backend/` e `frontend/` são **cópias versionadas, não submódulos**. Esta consolidação usa backend `61f7655` e frontend `20dd2c9`, com SHAs completos em [.ci/upstream-revisions.json](.ci/upstream-revisions.json). Novos commits nos repositórios separados precisam ser sincronizados explicitamente com este conjunto.
+As pastas `backend/` e `frontend/` são **cópias versionadas, não submódulos**. Esta consolidação usa backend `109cd2b` e frontend `fe962d5`, com SHAs completos em [.ci/upstream-revisions.json](.ci/upstream-revisions.json). Novos commits nos repositórios separados precisam ser sincronizados explicitamente com este conjunto.
 
 Referências detalhadas:
 
