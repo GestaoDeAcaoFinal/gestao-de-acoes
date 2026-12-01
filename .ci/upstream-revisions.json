@@ -6,7 +6,7 @@
   },
   "frontend": {
     "repository": "https://github.com/GestaoDeAcaoFinal/frontend",
-    "commit": "c2fcdf84707ddd789e27b35effe6fd8e07474be7"
+    "commit": "86a0f6e12cb9c3dc6ff31fdd597b97acc3f99add"
   },
   "excludedUpstreamMetadata": [
     ".github/",
