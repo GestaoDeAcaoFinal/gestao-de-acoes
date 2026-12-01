@@ -190,6 +190,10 @@ O ajuste local de **30/11/2026** passa a gerar datas de negócio em `America/Sao
 
 O CPF já definido passou a ser imutável: fica somente para leitura na edição e a API rejeita tentativas de troca antes de salvar qualquer outro campo. Contas antigas sem CPF podem completá-lo uma única vez. CPF e telefone únicos, permissões e isolamento permanecem preservados. Consulte [cadastro de perfil](backend/docs/cadastro-perfil.md).
 
+## Versão de entrega — 01/12/2026
+
+Validação local: **393 testes backend, 216 testes Angular e 19 cenários E2E aprovados**, além do build de produção. JaCoCo: **98,79% de linhas e 98,37% de branches**, acima do mínimo global 85/85. A coleção Postman foi removida; os testes reproduzíveis permanecem no código. Consulte o [registro da entrega](docs/entrega-2026-12-01.md) para comandos e limites de validação.
+
 ## Projetos de origem e documentação
 
 | Repositório | Papel |
@@ -198,7 +202,7 @@ O CPF já definido passou a ser imutável: fica somente para leitura na edição
 | [backend](https://github.com/GestaoDeAcaoFinal/backend) | Desenvolvimento da API Spring Boot |
 | [frontend](https://github.com/GestaoDeAcaoFinal/frontend) | Desenvolvimento da interface Angular |
 
-As pastas `backend/` e `frontend/` são **cópias versionadas, não submódulos**. Esta consolidação usa backend `109cd2b` e frontend `fe962d5`, com SHAs completos em [.ci/upstream-revisions.json](.ci/upstream-revisions.json). Novos commits nos repositórios separados precisam ser sincronizados explicitamente com este conjunto.
+As pastas `backend/` e `frontend/` são **cópias versionadas, não submódulos**. Esta consolidação usa backend `e3b0892` e frontend `c2fcdf8`, com SHAs completos em [.ci/upstream-revisions.json](.ci/upstream-revisions.json). Novos commits nos repositórios separados precisam ser sincronizados explicitamente com este conjunto.
 
 Referências detalhadas:
 
