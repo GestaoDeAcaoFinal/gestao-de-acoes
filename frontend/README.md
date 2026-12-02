@@ -134,3 +134,18 @@ O backend também rejeita telefone já cadastrado em outra conta (HTTP 409), inc
 Os horários exibidos e os filtros de histórico seguem Brasília (UTC−3): datas sem offset da API representam Brasília; instantes com offset são convertidos. O formulário de corretoras orienta informar o CNPJ do intermediário ativo na CVM, e não da empresa emissora da ação.
 
 O CPF já definido fica somente para leitura na edição. O backend também bloqueia a troca; contas antigas sem CPF podem completá-lo uma única vez.
+
+## Testes com relatório de cobertura
+
+Na pasta do frontend (`gestao-acao-front` no checkout individual ou `frontend` no conjunto), com as dependências instaladas por `npm.cmd ci` e Chrome disponível:
+
+```powershell
+npm.cmd run test:coverage
+Start-Process .\coverage\gestao-acao-front\index.html
+```
+
+O comando executa uma única rodada dos testes Jasmine no Chrome Headless pelo Karma, mostra o total de testes e o resumo de cobertura no terminal e gera o relatório HTML. Não utiliza o backend nem altera seu banco. Se houver teste com falha, o processo termina com código diferente de zero.
+
+Os parâmetros `--pool=threads`, `--maxWorkers` e `--testTimeout` de exemplos Vitest não são opções do nosso executor Karma e não devem ser acrescentados. Não é necessário migrar o executor para obter cobertura.
+
+O relatório separa statements (instruções), branches (ramificações), functions e lines. A exigência 85/85 configurada no JaCoCo é do backend; este comando não cria nem afirma um limite equivalente no frontend. Os relatórios gerados em `coverage/` são locais e não devem ser versionados.

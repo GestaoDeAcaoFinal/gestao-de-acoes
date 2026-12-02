@@ -163,8 +163,11 @@ Em Linux/macOS, use `./mvnw verify`. Em outro terminal, testes e build do fronte
 cd frontend
 npm ci
 npm test -- --watch=false --browsers=ChromeHeadless --progress=false
+npm run test:coverage
 npm run build
 ```
+
+O relatório HTML do frontend fica em `frontend/coverage/gestao-acao-front/index.html`; no PowerShell, dentro de `frontend`, abra com `Start-Process .\coverage\gestao-acao-front\index.html`. O executor atual é Karma/Jasmine; parâmetros de Vitest como `--pool` e `--maxWorkers` não se aplicam. Para o backend, o JaCoCo fica em `backend/target/site/jacoco/index.html`.
 
 Para testar o conjunto com navegador, execute dentro de `frontend/`, com as dependências instaladas:
 
@@ -202,7 +205,7 @@ Validação local: **393 testes backend, 216 testes Angular e 19 cenários E2E a
 | [backend](https://github.com/GestaoDeAcaoFinal/backend) | Desenvolvimento da API Spring Boot |
 | [frontend](https://github.com/GestaoDeAcaoFinal/frontend) | Desenvolvimento da interface Angular |
 
-As pastas `backend/` e `frontend/` são **cópias versionadas, não submódulos**. Esta consolidação usa backend `e3b0892` e frontend `86a0f6e`, com SHAs completos em [.ci/upstream-revisions.json](.ci/upstream-revisions.json). Novos commits nos repositórios separados precisam ser sincronizados explicitamente com este conjunto.
+As pastas `backend/` e `frontend/` são **cópias versionadas, não submódulos**. Esta consolidação usa backend `581f8dc` e frontend `f1b79e8`, com SHAs completos em [.ci/upstream-revisions.json](.ci/upstream-revisions.json). Novos commits nos repositórios separados precisam ser sincronizados explicitamente com este conjunto.
 
 Referências detalhadas:
 

@@ -2,11 +2,11 @@
   "synchronizedAt": "2026-12-01",
   "backend": {
     "repository": "https://github.com/GestaoDeAcaoFinal/backend",
-    "commit": "e3b08922a954513a04d92f9a22d5ea7335303c02"
+    "commit": "581f8dc18088ffc8deb536520cc4babcedc0e9ab"
   },
   "frontend": {
     "repository": "https://github.com/GestaoDeAcaoFinal/frontend",
-    "commit": "86a0f6e12cb9c3dc6ff31fdd597b97acc3f99add"
+    "commit": "f1b79e8ec6ced66a3422e7c42f09bd64e83f23d4"
   },
   "excludedUpstreamMetadata": [
     ".github/",
